@@ -1,0 +1,379 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 400;
+  src: url(./fonts/dm-sans-v17-latin-regular.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 500;
+  src: url(./fonts/dm-sans-v17-latin-500.woff2) format(woff2);
+}
+
+:root {
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-off-white: hsl(280, 27.27%, 97.84%);
+  --clr-black: hsl(0, 0%, 7%);
+  --clr-purple-100: hsl(254, 88%, 90%);
+  --clr-purple-500: hsl(256, 67%, 59%);
+  --clr-yellow-100: hsl(31, 66%, 93%);
+  --clr-yellow-500: hsl(39, 100%, 71%);
+
+  --font-dm-sans: 'DM Sans', Arial, Helvetica, sans-serif;
+  --weight-400: 400;
+  --weight-500: 500;
+
+  --box-shadow: 1px 1px 10px 10px rgba(63, 63, 63, 0.041);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-dm-sans);
+  background-color: var(--clr-white);
+}
+
+.grid-container {
+  display: grid;
+  row-gap: 2rem;
+  width: 90%;
+  max-width: 30rem;
+  margin: 3rem auto;
+}
+
+img {
+  width: 100%;
+}
+
+h2 {
+  word-spacing: -1px;
+  letter-spacing: -2px;
+  line-height: 1;
+  font-weight: var(--weight-500);
+}
+
+.social h1,
+.social img .manage img,
+.maintain h2,
+.schedule img,
+.faster h2 {
+  margin-bottom: 1rem;
+}
+
+.social,
+.manage,
+.maintain,
+.schedule,
+.grow,
+.faster,
+.create,
+.write {
+  border-radius: 1rem;
+  box-shadow: var(--box-shadow)
+}
+
+/*
+SOCIAL 
+*/
+
+.social {
+  padding: 3rem;
+  text-align: center;
+  color: var(--clr-white);
+}
+
+.social h1 {
+  font-size: 3.8rem;
+  font-weight: 500;
+  word-spacing: -4px;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.social span {
+  color: var(--clr-yellow-500);
+}
+
+.social img {
+  width: 70%;
+}
+
+.social p {
+  font-size: 1.2rem;
+}
+
+
+
+/*
+MANAGE
+*/
+
+.manage {
+  padding: 2rem;
+}
+
+.manage h2 {
+  font-size: 2.1rem;
+}
+
+
+
+/*
+MAINTAIN
+*/
+
+.maintain {
+  padding: 1.5rem 4rem 0 1.5rem;
+  overflow: hidden;
+}
+
+.maintain h2 {
+  font-size: 2.2rem;
+}
+
+.maintain img {
+  width: 70%;
+  margin-bottom: -2rem;
+}
+
+
+
+/*
+SCHEDULE
+*/
+
+.schedule {
+  background-color: var(--clr-purple-100);
+  padding: 2rem;
+  text-align: center;
+}
+
+.schedule h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.schedule p {
+  font-size: 1.4rem;
+}
+
+
+
+/*
+GROW
+*/
+
+.grow {
+  padding: 2rem 4rem 2rem 4rem;
+  text-align: center;
+  color: var(--clr-white);
+}
+
+.grow img {
+  width: 75%;
+  margin-bottom: 2rem;
+}
+
+.grow h2 {
+  font-size: 3rem;
+}
+
+
+
+/*
+FASTER
+*/
+
+.faster {
+  padding: 2rem;
+  background-color: var(--clr-white);
+}
+
+.faster h2 {
+  font-size: 3rem;
+}
+
+.faster p {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.faster img {
+  width: 65%;
+}
+
+
+
+/*
+CREATE
+*/
+
+.create {
+  background-color: var(--clr-yellow-100);
+  padding: 2.5rem;
+}
+
+.create h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.create span {
+  color: var(--clr-purple-500);
+  font-style: italic;
+}
+
+.create img {
+  width: 60%;
+}
+
+
+
+/*
+WRITE
+*/
+
+.write {
+  padding: 2rem;
+}
+
+.write h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.write img {
+  width: 80%;
+}
+
+
+.grow,
+.social {
+  background-color: var(--clr-purple-500);
+}
+
+.maintain,
+.write {
+  background-color: var(--clr-yellow-500);
+}
+
+.manage {
+  background-color: var(--clr-off-white);
+}
+
+
+
+
+
+@media (min-width:90em){
+  .grid-container {
+    max-width: 80rem;
+    gap: 2rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    'create social social schedule'
+    'create manage maintain schedule'
+    'write manage maintain schedule'
+    'write faster grow grow';
+}
+
+.social{
+  grid-area: social;
+}
+
+.social img{
+  width: 35%;
+}
+
+
+.manage{
+  grid-area: manage;
+  overflow: hidden;
+}
+
+.manage img{
+  width: 20rem;
+  margin-bottom: 2rem;
+}
+
+.maintain{
+  grid-area: maintain;
+}
+
+.maintain img {
+  width: 100%;
+  margin-bottom: -5rem;
+}
+
+
+.schedule{
+  grid-area: schedule;
+  overflow: hidden;
+  text-align: left;
+}
+
+.schedule img{
+  width: 26rem;
+}
+
+.schedule p{
+  font-size: 1.2rem;
+}
+
+.grow{
+  grid-area: grow;
+  padding: 1rem 1rem 0 1rem;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.grow img{
+  width: 100%;
+  margin-right: 1rem;
+}
+
+.grow h2{
+  font-size: 2.5rem;
+}
+
+.faster{
+  grid-area: faster;
+}
+
+.faster h2{
+  font-size: 4rem;
+}
+
+.faster img{
+  width: 80%;
+  margin-top: 1rem;
+}
+
+.faster p{
+  font-size: 1.2rem;
+}
+
+.create{
+  grid-area: create;
+}
+
+.create img{
+  width: 100%;
+}
+
+.write{
+  grid-area: write;
+}
+
+.write img{
+  width: 100%;
+}
+
+}
